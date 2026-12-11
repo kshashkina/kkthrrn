@@ -101,7 +101,7 @@ export function initBadge(stage: HTMLElement) {
   }
 
   // Entrance: the pass swings in from the side.
-  c.px = c.x - 18;
+  c.px = c.x - 9;
 
   card.addEventListener('pointerdown', (e) => {
     const r = stage.getBoundingClientRect();
