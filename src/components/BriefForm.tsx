@@ -86,7 +86,7 @@ export default function BriefForm() {
         const res = await fetch(`https://formspree.io/f/${FORMSPREE}`, {
           method: 'POST',
           headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, project, email, types, features: feats, budget, message, _subject: `New brief from ${name}` }),
+          body: JSON.stringify({ name, email, project: project || '—', needs: types.join(', ') || '—', features: feats.join(', ') || '—', budget: budget || '—', message: message || '—', _replyto: email, _subject: `New brief from ${name}${project ? ` — ${project}` : ''}` }),
         });
         setStatus(res.ok ? 'sent' : 'error');
       } catch {
