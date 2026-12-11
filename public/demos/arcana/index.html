@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arcana — The Cards Already Know · Tarot Readings</title>
+  <meta name="description" content="Arcana is a house of tarot. Ask one question, draw three cards, and hear what you were not ready to say — or book a private reading by video, in writing or in person." />
+  <meta name="theme-color" content="#08080B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Arcana — The Cards Already Know" />
+  <meta property="og:description" content="Ask one question. Draw three cards." />
+  <meta property="og:image" content="./og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" />
+  <link rel="preload" as="image" href="./cards/16-the-tower.webp" />
+  <link rel="preload" as="image" href="./cards/back.webp" />
+  <script type="module" crossorigin src="./assets/index-C4vcpyim.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cn89ajaW.css">
+</head>
+<body>
+  <a class="skip" href="#reading">Skip to the reading</a>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="glow" id="glow" aria-hidden="true"></div>
+  <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+  <header class="hdr" id="hdr">
+    <a href="#top" class="hdr__mark" aria-label="Arcana, home">ARCANA</a>
+    <nav class="hdr__nav" aria-label="Main">
+      <a href="#reading">Reading</a>
+      <a href="#readings">Menu</a>
+      <a href="#about">Reader</a>
+      <a href="#account">Account</a>
+    </nav>
+    <a href="#book" class="hdr__book">Book <i></i></a>
+  </header>
+
+  <main id="top">
+    <!-- 1–2. HERO + SCATTER SCENE (sticky, scroll-driven) -->
+    <section class="scene" id="scene" aria-labelledby="heroTitle">
+      <div class="scene__sticky">
+        <div class="scene__light" aria-hidden="true"></div>
+
+        <h1 class="hero__title" id="heroTitle">
+          <span class="big b1"><span class="ln">The cards</span></span>
+          <span class="big b2"><span class="ln"><em>already</em>know</span></span>
+        </h1>
+
+        <div class="scene__cards" id="sceneCards" aria-hidden="true"></div>
+        <span class="side side--l lbl">Est. MMXXVI — Lisbon &amp; online</span>
+
+        <h2 class="door" id="door" aria-label="Every card is a door">
+          <span class="door__l"><span>Every card</span></span>
+          <span class="door__l"><span>is a <b>door</b></span></span>
+        </h2>
+
+        <div class="scene__foot">
+          <span class="lbl" id="sceneHint">Scroll to shuffle</span>
+          <div class="chapters lbl" aria-hidden="true"><span id="chapNow">01</span><i class="on"></i><i></i><i></i><i></i><i></i><span>06</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. READING -->
+    <section class="reading" id="reading" aria-labelledby="readingTitle">
+      <div class="wrap reading__head">
+        <p class="chap lbl">03 — The reading</p>
+        <h2 class="h2" id="readingTitle" data-split>Ask <em>the</em> deck</h2>
+        <p class="lead" data-fade>Hold a single question in mind. The deck will be shuffled and spread before you. Three cards answer: the past that shaped it, the present that holds it, the future it opens.</p>
+      </div>
+
+      <form class="ask wrap" id="askForm" autocomplete="off">
+        <label class="ask__label lbl" for="askInput">Your question</label>
+        <div class="ask__row">
+          <input class="ask__input" id="askInput" name="q" type="text" maxlength="140" placeholder="What should I know about…" />
+          <button class="btn btn--bone" id="askBtn" type="submit">Shuffle <i></i></button>
+        </div>
+        <span class="ask__line" aria-hidden="true"></span>
+      </form>
+
+      <div class="rd" id="rd">
+        <p class="rd__hint" id="rdHint" aria-live="polite">The deck is waiting for your question.</p>
+        <div class="rd__table" id="rdTable"></div>
+        <div class="rd__slots" id="rdSlots">
+          <div class="slot" data-slot="0"><div class="slot__frame"><span>Past</span></div><div class="slot__text"></div></div>
+          <div class="slot" data-slot="1"><div class="slot__frame"><span>Present</span></div><div class="slot__text"></div></div>
+          <div class="slot" data-slot="2"><div class="slot__frame"><span>Future</span></div><div class="slot__text"></div></div>
+        </div>
+        <div class="rd__again"><button class="btn btn--line" id="againBtn" type="button" hidden>Draw again</button></div>
+      </div>
+    </section>
+
+    <!-- 4. MENU OF READINGS -->
+    <section class="menu" id="readings" aria-labelledby="menuTitle">
+      <div class="wrap menu__head">
+        <p class="chap lbl">04 — Private readings</p>
+        <h2 class="h2" id="menuTitle" data-split>The <em>menu</em></h2>
+        <div class="menu__filters" role="tablist" aria-label="Filter readings by format" id="menuFilters">
+          <button role="tab" aria-selected="true" data-f="all">All</button>
+          <button role="tab" aria-selected="false" data-f="video">Video</button>
+          <button role="tab" aria-selected="false" data-f="written">Written</button>
+          <button role="tab" aria-selected="false" data-f="person">In person</button>
+        </div>
+      </div>
+      <ol class="menu__list wrap" id="menuList"></ol>
+      <div class="menu__peek" id="menuPeek" aria-hidden="true"><img alt="" /></div>
+
+      <div class="terms wrap" data-fade>
+        <div><h3 class="lbl">Formats</h3><p>Live on video, written as a PDF letter with card photographs, or in person at the studio in Lisbon.</p></div>
+        <div><h3 class="lbl">Delivery</h3><p>Video sessions within 7 days. Written readings arrive in 48 hours, express in 12 for +$20.</p></div>
+        <div><h3 class="lbl">Keep it</h3><p>Every session ends with a written summary of your spread and a recording, yours to keep.</p></div>
+        <div><h3 class="lbl">Changes</h3><p>Reschedule free up to 24 hours before. Gift cards valid for a full year, any reading.</p></div>
+      </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS -->
+    <section class="steps wrap" aria-labelledby="stepsTitle">
+      <p class="chap lbl">05 — How it works</p>
+      <h2 class="visually-hidden" id="stepsTitle">How a reading works</h2>
+      <ol class="steps__list">
+        <li data-fade><span class="steps__n">I</span><h3>Choose</h3><p>Pick a reading from the menu and a format that suits you.</p></li>
+        <li data-fade><span class="steps__n">II</span><h3>Ask</h3><p>Send your question in a few honest sentences. No need for context.</p></li>
+        <li data-fade><span class="steps__n">III</span><h3>Draw</h3><p>Seraphine shuffles and lays the spread by candlelight, live or alone.</p></li>
+        <li data-fade><span class="steps__n">IV</span><h3>Keep</h3><p>You receive the reading, the photographs and a note to return to.</p></li>
+      </ol>
+    </section>
+
+    <!-- 6. ABOUT -->
+    <section class="about wrap" id="about" aria-labelledby="aboutTitle">
+      <figure class="about__img" data-fade>
+        <div class="about__frame"><img src="./reader.webp" alt="Seraphine Vale at a candlelit table, holding a fanned tarot deck" width="896" height="1200" loading="lazy" /></div>
+        <figcaption class="lbl">Seraphine Vale — reader since 2012</figcaption>
+      </figure>
+      <div class="about__text">
+        <p class="chap lbl">06 — The reader</p>
+        <h2 class="h2" id="aboutTitle" data-split>I don't predict. <em>I translate.</em></h2>
+        <div class="about__body" data-fade>
+          <p>My grandmother kept a deck wrapped in black silk at the back of a kitchen drawer. She never told fortunes; she asked questions and let the pictures answer slowly.</p>
+          <p>For fourteen years I have read for writers, founders, the newly heartbroken and the quietly curious. I help you see what is already moving, so you can meet it with open eyes.</p>
+        </div>
+        <dl class="stats" data-fade>
+          <div><dt>14</dt><dd>years reading</dd></div>
+          <div><dt>6,200</dt><dd>sessions held</dd></div>
+          <div><dt>4.9</dt><dd>average rating</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 7. VOICES -->
+    <section class="voices" aria-label="Testimonials">
+      <div class="marquee"><div class="marquee__row" id="mq1"></div></div>
+      <div class="marquee marquee--rev"><div class="marquee__row" id="mq2"></div></div>
+    </section>
+
+    <!-- 8. CTA -->
+    <section class="cta" id="book" aria-labelledby="ctaTitle">
+      <h2 class="cta__title" id="ctaTitle">
+        <span class="big c1">The cards</span>
+        <span class="big c2"><em>are</em>waiting</span>
+      </h2>
+      <div class="cta__card card-3d" aria-hidden="true">
+        <div class="c-inner" id="ctaSpin">
+          <div class="c-face c-back"><img src="./cards/back.webp" alt="" loading="lazy" /></div>
+          <div class="c-face c-front" id="ctaFront"></div>
+        </div>
+      </div>
+      <div class="cta__copy">
+        <p>Private readings by video or in person, in Lisbon and online.</p>
+        <a href="#book" class="btn btn--bone btn--lg">Book a reading <i></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr" id="account">
+    <div class="ftr__mark" aria-hidden="true">ARCANA</div>
+    <div class="wrap ftr__cols">
+      <p class="ftr__claim">A house of tarot.<br /><em>Lisbon &amp; online.</em></p>
+      <nav aria-label="Footer">
+        <a href="#reading">Free reading</a><a href="#readings">The menu</a><a href="#about">The reader</a><a href="#book">Gift cards</a>
+      </nav>
+      <nav aria-label="Social">
+        <a href="#top">Instagram</a><a href="#top">Pinterest</a><a href="#top">Newsletter</a><a href="#account">Account</a>
+      </nav>
+    </div>
+    <div class="wrap ftr__bot lbl">
+      <span>© Arcana MMXXVI</span>
+      <span>Original card art © Arcana · after the Rider–Waite–Smith tradition (1909)</span>
+      <span>For reflection &amp; entertainment</span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { title?: string; description?: string; home?: boolean }
+const {
+  title = 'KKTHRRN — Kateryna, designer & developer',
+  description = 'Kateryna (kkthrrn) designs and builds websites for small businesses and new products: landing pages, business websites with online ordering, web apps and redesigns.',
+  home = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/previews/og.jpg', Astro.site)} />
+    <meta name="theme-color" content="#FAFAF7" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Nav home={home} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline>
+      // Page transitions: the work you open flies into the case study (and back).
+      (() => {
+        const slugOf = (u) => { const m = /\/work\/([^/]+)\/?$/.exec(new URL(u, location.href).pathname); return m && m[1]; };
+        const tag = (slug) => {
+          if (!slug) return;
+          const t = document.querySelector(`[data-vt-title="${slug}"]`);
+          if (t) t.style.viewTransitionName = 'vt-title';
+          const s = document.querySelector(`[data-vt-shot="${slug}"]`);
+          if (s && s.checkVisibility({ visibilityProperty: true })) s.style.viewTransitionName = 'vt-shot';
+        };
+        addEventListener('pageswap', (e) => {
+          if (!e.viewTransition || !e.activation) return;
+          tag(slugOf(e.activation.entry.url) || slugOf(location.href));
+        });
+        addEventListener('pagereveal', (e) => {
+          if (!e.viewTransition) return;
+          const from = navigation.activation && navigation.activation.from;
+          tag(slugOf(location.href) || (from && slugOf(from.url)));
+        });
+      })();
+    </script>
+    <script>
+      import Lenis from 'lenis';
+      import { gsap } from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+      import { initShots } from '../scripts/shots';
+      import { initFx } from '../scripts/fx';
+      import { initLetters } from '../scripts/letters';
+      import { initTimeTip } from '../scripts/timetip';
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Kyiv clock
+      const clock = document.querySelector<HTMLElement>('[data-clock]');
+      const tick = () => {
+        if (clock) clock.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv' }).format(new Date());
+      };
+      tick(); setInterval(tick, 20_000);
+
+      // Burger menu
+      const burger = document.querySelector<HTMLButtonElement>('.burger');
+      const close = () => { document.body.classList.remove('menu-open'); burger?.setAttribute('aria-expanded', 'false'); };
+      burger?.addEventListener('click', () => {
+        const open = !document.body.classList.contains('menu-open');
+        document.body.classList.toggle('menu-open', open);
+        burger.setAttribute('aria-expanded', String(open));
+      });
+      document.querySelectorAll('.nav-links a').forEach((a) => a.addEventListener('click', close));
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+
+      initShots();
+      initTimeTip();
+
+      // Footer wordmark: fill the full width exactly
+      const giant = document.querySelector<HTMLElement>('.giant');
+      const fit = () => {
+        if (!giant || giant.closest('.physics')) return;
+        const box = giant.parentElement!;
+        const cs = getComputedStyle(box);
+        const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        giant.style.fontSize = '100px';
+        const w = giant.scrollWidth;
+        giant.style.fontSize = `${Math.floor((avail / w) * 100 * 100) / 100}px`;
+      };
+      document.fonts.ready.then(fit);
+      new ResizeObserver(fit).observe(document.documentElement);
+
+      if (!reduce) {
+        const lenis = new Lenis({ anchors: { offset: -72 } });
+        gsap.registerPlugin(ScrollTrigger);
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((t) => lenis.raf(t * 1000));
+        gsap.ticker.lagSmoothing(0);
+
+        gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
+          gsap.from(el, { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+        });
+        gsap.from('.hero-title .w', { yPercent: 110, opacity: 0, duration: 1, ease: 'power4.out', stagger: 0.06, delay: 0.1 });
+        initFx(lenis);
+        if (matchMedia('(hover: hover) and (pointer: fine)').matches) initLetters(lenis);
+
+        // Process: the timeline draws itself as you scroll, steps light up as the line reaches them
+        const steps = document.querySelector<HTMLElement>('[data-steps]');
+        if (steps) {
+          steps.classList.add('is-drawn');
+          const items = [...steps.querySelectorAll<HTMLElement>('li')];
+          ScrollTrigger.create({
+            trigger: steps, start: 'top 80%', end: 'bottom 55%', scrub: 0.6,
+            onUpdate: ({ progress }) => {
+              steps.style.setProperty('--p', progress.toFixed(3));
+              const vertical = getComputedStyle(steps).borderLeftStyle !== 'none';
+              items.forEach((li) => {
+                const at = vertical ? li.offsetTop / steps.offsetHeight : li.offsetLeft / steps.offsetWidth;
+                li.classList.toggle('is-lit', progress >= at - 0.005);
+              });
+            },
+          });
+        }
+      } else {
+        initFx(null);
+      }
+
+      // Reading progress on case studies
+      const bar = document.querySelector<HTMLElement>('.read-progress');
+      if (bar) {
+        const upd = () => { bar.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`; };
+        addEventListener('scroll', upd, { passive: true }); upd();
+      }
+
+      // Tab title calls you back
+      const title = document.title;
+      document.addEventListener('visibilitychange', () => { document.title = document.hidden ? '← Come back! Taste is still loading…' : title; });
+    </script>
+  </body>
+</html>

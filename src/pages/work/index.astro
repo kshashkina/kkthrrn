@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Shot from '../../components/Shot.astro';
+
+const works = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const filters = [
+  ['all', 'All'],
+  ['app', 'Web apps'],
+  ['landing', 'Landing pages'],
+  ['business', 'Business websites'],
+];
+---
+<Base title="Work — KKTHRRN" description="Selected work by Kateryna (kkthrrn): web apps, landing pages and business websites with online ordering.">
+  <header class="page-head">
+    <p class="crumbs"><a href="/">Home</a> / Work</p>
+    <h1 class="h-page">Work<span class="accent">.</span></h1>
+    <p class="page-lede">Real projects and concept builds, all designed and coded by me. Every preview below is the actual site, scrolling.</p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      {filters.map(([k, l], i) => (
+        <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={k}>
+          {l} <span class="mute">{k === 'all' ? works.length : works.filter((w) => w.data.category === k).length}</span>
+        </button>
+      ))}
+    </div>
+  </header>
+
+  <ul class="work-grid">
+    {works.map((w, i) => (
+      <li class="work-card" data-cat={w.data.category} data-reveal>
+        <a href={`/work/${w.id}/`} class="work-card-link" data-cursor="Case ↗" aria-label={`${w.data.title} — case study`}>
+          <div class="work-card-media">
+            <Shot src={w.data.preview} alt={`${w.data.title} website, desktop`} url={w.data.url} eager={i < 2} video={w.data.video} vt={w.id} />
+            <Shot src={w.data.previewMobile} alt={`${w.data.title} website on a phone`} phone class="phone-float" video={w.data.videoMobile} />
+          </div>
+          <div class="work-card-meta">
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <h2 data-vt-title={w.id}>{w.data.title}</h2>
+            <span class="work-kind">{w.data.kind} · {w.data.year}{w.data.concept && ' · Concept'}</span>
+          </div>
+          <p class="work-line">{w.data.line}</p>
+          <p class="work-stack">{w.data.stack}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<script>
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.work-card')];
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    cards.forEach((c) => { c.hidden = f !== 'all' && c.dataset.cat !== f; });
+  }));
+</script>

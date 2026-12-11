@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbit — Habits that actually stick</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f4ef;
+    --card:#ffffff;
+    --ink:#121212;
+    --muted:#6b6b66;
+    --line:rgba(18,18,18,.09);
+    --lime:#d4f25a;
+    --violet:#7b61ff;
+    --coral:#ff7a59;
+    --sky:#6cc4ff;
+    --dark:#111111;
+    --serif:'Instrument Serif', Georgia, serif;
+    --sans:'Inter Tight', system-ui, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+  .serif{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em}
+
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:500}
+  .pill b{background:var(--ink);color:var(--lime);padding:3px 9px;border-radius:999px;font-size:11px;letter-spacing:.04em}
+  .label{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:14px;font-size:15px;font-weight:600;border:none;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s}
+  .btn-dark{background:var(--ink);color:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.15)}
+  .btn-dark:hover{transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(0,0,0,.6)}
+  .btn-lime{background:var(--lime);color:var(--ink)}
+  .btn-lime:hover{transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(160,200,40,.8)}
+  .btn-light{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+  .btn-light:hover{transform:translateY(-2px)}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(245,244,239,.75);border-bottom:1px solid transparent;transition:border-color .3s}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;letter-spacing:-.03em}
+  .logo i{width:30px;height:30px;border-radius:50%;background:var(--ink);position:relative;display:block}
+  .logo i::before{content:"";position:absolute;inset:7px;border-radius:50%;border:2.5px solid var(--lime);border-right-color:transparent;animation:spin 3s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .links{display:flex;gap:36px;font-size:15px;font-weight:500;color:#3a3a37}
+  .links a:hover{color:var(--ink)}
+  .nav-cta{display:flex;gap:10px;align-items:center}
+  .nav-cta a.login{font-size:15px;font-weight:500;padding:0 14px}
+  .nav-cta .btn{padding:11px 20px;border-radius:12px;font-size:14px}
+
+  /* HERO */
+  .hero{padding:70px 0 40px;position:relative}
+  .hero-blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;z-index:-1}
+  .hb1{width:520px;height:520px;background:var(--lime);top:-120px;left:-160px;animation:drift 14s ease-in-out infinite alternate}
+  .hb2{width:440px;height:440px;background:#c9bcff;top:120px;right:-120px;animation:drift 16s ease-in-out infinite alternate-reverse}
+  @keyframes drift{to{transform:translate(80px,60px) scale(1.1)}}
+  .hero-top{text-align:center;max-width:900px;margin:0 auto}
+  .hero h1{font-size:clamp(56px,7.6vw,112px);line-height:.95;letter-spacing:-.055em;font-weight:600;margin:28px 0 26px}
+  .hero h1 .serif{font-size:1.08em;letter-spacing:-.03em}
+  .hero h1 .hl{position:relative;display:inline-block}
+  .hero h1 .hl svg{position:absolute;left:-4%;bottom:-8px;width:108%;height:22px}
+  .hero h1 .hl svg path{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.4s .6s cubic-bezier(.6,0,.2,1) forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .hero p.lead{font-size:20px;color:var(--muted);max-width:580px;margin:0 auto 36px}
+  .hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .hero-sub{display:flex;gap:26px;justify-content:center;margin-top:22px;font-size:13.5px;color:var(--muted)}
+  .hero-sub span::before{content:"✓";color:#6a9a00;font-weight:700;margin-right:7px}
+
+  .fade-up{animation:fadeUp 1s cubic-bezier(.2,.8,.2,1) both}
+  .fade-up.d1{animation-delay:.1s}.fade-up.d2{animation-delay:.2s}.fade-up.d3{animation-delay:.3s}.fade-up.d4{animation-delay:.45s}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+  /* DEVICE STAGE */
+  .stage{position:relative;height:680px;margin-top:70px}
+  .phone{position:absolute;left:50%;top:0;transform:translateX(-50%);width:330px;height:670px;background:#0d0d0d;border-radius:54px;padding:12px;box-shadow:0 60px 120px -40px rgba(0,0,0,.55),inset 0 0 0 2px #2a2a2a;z-index:3}
+  .screen{width:100%;height:100%;background:#fbfbf8;border-radius:44px;overflow:hidden;position:relative;padding:54px 20px 20px}
+  .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:100px;height:30px;background:#0d0d0d;border-radius:20px}
+  .app-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  .app-top small{color:var(--muted);font-size:12px}
+  .app-top h4{font-size:22px;letter-spacing:-.03em;line-height:1.1}
+  .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--coral),var(--violet))}
+  .week{display:flex;justify-content:space-between;margin-bottom:18px}
+  .week div{width:36px;padding:7px 0;border-radius:12px;text-align:center;font-size:11px;color:var(--muted)}
+  .week div b{display:block;font-size:14px;color:var(--ink)}
+  .week div.on{background:var(--ink);color:#aaa}
+  .week div.on b{color:var(--lime)}
+  .ring-card{background:var(--ink);color:#fff;border-radius:24px;padding:18px;display:flex;align-items:center;gap:16px;margin-bottom:14px}
+  .ring{width:86px;height:86px;position:relative;flex-shrink:0}
+  .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+  .ring .r-bg{stroke:#2b2b2b}
+  .ring .r-fg{stroke:var(--lime);stroke-dasharray:226;stroke-dashoffset:226;animation:ringfill 2s 1s cubic-bezier(.6,0,.2,1) forwards}
+  @keyframes ringfill{to{stroke-dashoffset:56}}
+  .ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:700}
+  .ring-card small{color:#9a9a9a;font-size:12px}
+  .ring-card b{display:block;font-size:17px;line-height:1.25;margin-top:2px}
+  .habit{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:9px}
+  .habit .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex-shrink:0}
+  .habit div:not(.ic){flex:1}
+  .habit b{display:block;font-size:14px}
+  .habit small{font-size:11.5px;color:var(--muted)}
+  .check{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;color:transparent}
+  .check.done{background:var(--ink);border-color:var(--ink);color:var(--lime)}
+
+  .float{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.25);z-index:2}
+  .f1{left:4%;top:80px;width:270px;animation:bob 7s ease-in-out infinite}
+  .f2{left:12%;top:370px;width:230px;animation:bob 8s ease-in-out infinite reverse;z-index:4}
+  .f3{right:5%;top:40px;width:260px;animation:bob 9s ease-in-out infinite}
+  .f4{right:11%;top:350px;width:250px;animation:bob 7.5s ease-in-out infinite reverse;background:var(--lime);border:none}
+  @keyframes bob{50%{transform:translateY(-14px)}}
+  .float .label{font-size:10.5px}
+  .float h5{font-size:30px;letter-spacing:-.04em;margin:4px 0 10px;line-height:1}
+  .bars{display:flex;align-items:flex-end;gap:7px;height:80px}
+  .bars i{flex:1;border-radius:6px;background:#ecebe5;transform-origin:bottom;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+  .bars i.hi{background:var(--violet)}
+  @keyframes grow{from{transform:scaleY(0)}}
+  .heat{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:8px}
+  .heat i{aspect-ratio:1;border-radius:4px;background:#ecebe5}
+  .heat i.a{background:#c9bcff}.heat i.b{background:#9d8bff}.heat i.c{background:var(--violet)}
+  .toast{display:flex;gap:12px;align-items:center}
+  .toast .em{font-size:30px}
+  .toast b{display:block;font-size:15px}
+  .toast small{font-size:12.5px;color:#3d4a12}
+  .streak{display:flex;gap:6px;margin-top:12px}
+  .streak i{flex:1;height:8px;border-radius:4px;background:var(--ink)}
+  .streak i.off{background:rgba(0,0,0,.15)}
+
+  /* LOGOS */
+  .logos{padding:40px 0 20px;text-align:center}
+  .logos p{font-size:14px;color:var(--muted);margin-bottom:24px}
+  .logo-row{display:flex;justify-content:center;gap:64px;flex-wrap:wrap;opacity:.55;font-weight:700;font-size:22px;letter-spacing:-.03em}
+  .logo-row span:nth-child(2){font-family:var(--serif);font-style:italic;font-weight:400;font-size:28px}
+  .logo-row span:nth-child(4){letter-spacing:.2em;font-size:16px}
+
+  /* SECTION HEAD */
+  section{padding:120px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
+  h2{font-size:clamp(42px,5vw,72px);line-height:1;letter-spacing:-.05em;font-weight:600;margin-top:16px}
+  h2 .serif{font-size:1.06em}
+  .sec-head p{color:var(--muted);max-width:380px;font-size:17px}
+
+  /* BENTO */
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:32px;position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+  .tile:hover{transform:translateY(-6px);box-shadow:0 40px 80px -40px rgba(0,0,0,.25)}
+  .tile h3{font-size:25px;letter-spacing:-.035em;line-height:1.15;margin-bottom:10px;font-weight:600}
+  .tile p{color:var(--muted);font-size:15px;max-width:360px}
+  .t1{grid-column:span 4;min-height:380px;background:var(--dark);color:#fff;border:none}
+  .t1 p{color:#9a9a96}
+  .t2{grid-column:span 2;background:var(--lime);border:none}
+  .t2 p{color:#3d4a12}
+  .t3,.t4,.t5{grid-column:span 2}
+  .tile .num{position:absolute;top:28px;right:30px;font-size:13px;color:var(--muted);font-weight:500}
+  .t1 .num{color:#666}
+
+  .ai-chat{position:absolute;right:32px;bottom:32px;left:46%;display:flex;flex-direction:column;gap:10px}
+  .msg{padding:13px 16px;border-radius:18px;font-size:14px;max-width:88%;opacity:0;animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) forwards}
+  .msg.me{align-self:flex-end;background:#2a2a2a;border-bottom-right-radius:6px}
+  .msg.ai{background:var(--lime);color:var(--ink);border-bottom-left-radius:6px}
+  .in .msg:nth-child(1){animation-delay:.3s}.in .msg:nth-child(2){animation-delay:1.1s}.in .msg:nth-child(3){animation-delay:1.9s}
+  .msg.ai b{font-weight:700}
+  .typing{display:inline-flex;gap:4px}
+  .typing i{width:6px;height:6px;border-radius:50%;background:var(--ink);animation:blink 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes blink{50%{opacity:.2}}
+
+  .big-num{font-size:110px;font-weight:600;letter-spacing:-.07em;line-height:1;margin-top:40px}
+  .big-num small{font-size:28px;letter-spacing:-.03em}
+  .mini-rings{display:flex;gap:-10px;margin-top:30px}
+  .mini-rings i{width:58px;height:58px;border-radius:50%;border:7px solid;margin-right:-14px;background:var(--card)}
+  .widget{margin-top:26px;background:var(--bg);border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px}
+  .widget .w-ic{width:42px;height:42px;border-radius:12px;background:var(--ink);display:grid;place-items:center;color:var(--lime);font-size:18px}
+  .widget b{display:block;font-size:14px}
+  .widget small{color:var(--muted);font-size:12px}
+  .avatars{display:flex;margin-top:28px}
+  .avatars i{width:44px;height:44px;border-radius:50%;border:3px solid #fff;margin-right:-12px}
+  .avatars span{margin-left:22px;align-self:center;font-size:13px;color:var(--muted)}
+
+  /* STEPS */
+  .steps-sec{background:var(--dark);color:#fff;border-radius:48px;margin:0 16px}
+  .steps-sec .sec-head p{color:#8d8d88}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  .step{border-top:1px solid #2c2c2c;padding-top:28px;position:relative}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-style:italic;font-size:64px;color:var(--lime);line-height:1;display:block;margin-bottom:24px}
+  .step::after{content:"";position:absolute;top:-1px;left:0;height:1px;width:0;background:var(--lime);transition:width 1.4s cubic-bezier(.6,0,.2,1)}
+  .in .step::after,.step.in::after{width:100%}
+  .step h3{font-size:24px;letter-spacing:-.03em;margin-bottom:10px;font-weight:600}
+  .step p{color:#8d8d88;font-size:15px;max-width:320px}
+
+  /* PRICING */
+  .toggle{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;position:relative}
+  .toggle button{position:relative;z-index:1;border:none;background:none;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer;color:var(--muted);transition:color .3s;border-radius:10px}
+  .toggle button.on{color:#fff}
+  .toggle .knob{position:absolute;top:5px;bottom:5px;left:5px;width:var(--w,90px);background:var(--ink);border-radius:10px;transition:all .45s cubic-bezier(.6,0,.2,1)}
+  .toggle .save{background:var(--lime);color:var(--ink);font-size:11px;padding:2px 7px;border-radius:6px;margin-left:6px}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:36px;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .plan:hover{transform:translateY(-6px)}
+  .plan h3{font-size:22px;letter-spacing:-.03em;display:flex;justify-content:space-between;align-items:center}
+  .plan .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--lime);color:var(--ink);padding:5px 10px;border-radius:999px}
+  .plan .desc{color:var(--muted);font-size:14.5px;margin:8px 0 28px}
+  .price{display:flex;align-items:baseline;gap:6px;margin-bottom:28px}
+  .price b{font-size:64px;letter-spacing:-.06em;line-height:1;font-weight:600;display:inline-block;transition:transform .4s,opacity .4s}
+  .price b.flip{transform:translateY(-12px);opacity:0}
+  .price span{color:var(--muted);font-size:15px}
+  .plan ul{list-style:none;margin:0 0 32px;flex:1}
+  .plan li{padding:10px 0;font-size:15px;display:flex;gap:12px;border-bottom:1px dashed var(--line)}
+  .plan li::before{content:"✓";width:20px;height:20px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:2px}
+  .plan .btn{width:100%}
+  .plan.pro{background:var(--dark);color:#fff;border:none;transform:scale(1.03);box-shadow:0 50px 100px -40px rgba(0,0,0,.5)}
+  .plan.pro:hover{transform:scale(1.03) translateY(-6px)}
+  .plan.pro .desc,.plan.pro .price span{color:#8d8d88}
+  .plan.pro li{border-color:#2a2a2a}
+  .plan.pro li::before{background:var(--lime);color:var(--ink)}
+  .secure{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:30px;font-size:13.5px;color:var(--muted)}
+  .secure .lock{width:26px;height:26px;border-radius:8px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:12px}
+  .test-badge{background:#fff4d6;color:#8a5a00;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;letter-spacing:.04em}
+
+  /* TESTIMONIALS */
+  .marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .track{display:flex;gap:18px;width:max-content;animation:marq 50s linear infinite}
+  .track:hover{animation-play-state:paused}
+  @keyframes marq{to{transform:translateX(-50%)}}
+  .tcard{width:380px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+  .tcard p{font-size:17px;line-height:1.5;margin-bottom:22px;letter-spacing:-.01em}
+  .tcard .who{display:flex;align-items:center;gap:12px}
+  .tcard .who i{width:42px;height:42px;border-radius:50%}
+  .tcard .who b{display:block;font-size:14.5px}
+  .tcard .who small{color:var(--muted);font-size:13px}
+  .tcard .streak-tag{float:right;font-size:12px;font-weight:600;background:var(--bg);padding:5px 10px;border-radius:999px}
+
+  /* FAQ */
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+  .faq-side p{color:var(--muted);margin:20px 0 30px;max-width:340px}
+  details{border-bottom:1px solid var(--line);padding:4px 0}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-size:20px;font-weight:500;letter-spacing:-.02em}
+  summary::-webkit-details-marker{display:none}
+  summary .pm{width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);position:relative;flex-shrink:0;transition:all .4s}
+  summary .pm::before,summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--ink);transform:translate(-50%,-50%);transition:transform .4s}
+  summary .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+  details[open] summary .pm{background:var(--ink);border-color:var(--ink)}
+  details[open] summary .pm::before,details[open] summary .pm::after{background:var(--lime)}
+  details[open] summary .pm::after{transform:translate(-50%,-50%) rotate(0)}
+  details p{color:var(--muted);padding:0 60px 26px 0;font-size:16px;animation:fadeUp .5s ease both}
+
+  /* NEWSLETTER */
+  .news{background:var(--lime);border-radius:40px;padding:80px;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative;overflow:hidden}
+  .news::after{content:"";position:absolute;right:-80px;bottom:-180px;width:420px;height:420px;border-radius:50%;border:60px solid rgba(18,18,18,.06)}
+  .news h2{margin-top:0}
+  .news p{color:#3d4a12;font-size:17px;margin-top:18px;max-width:440px}
+  .news form{position:relative;z-index:1}
+  .field{display:flex;background:#fff;border-radius:18px;padding:7px;box-shadow:0 20px 40px -20px rgba(0,0,0,.3)}
+  .field input{flex:1;border:none;outline:none;font-family:inherit;font-size:16px;padding:0 16px;background:none}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13px;color:#3d4a12}
+  .consent i{width:18px;height:18px;border-radius:5px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-size:11px;font-style:normal;flex-shrink:0;margin-top:1px}
+  .news .proof{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:13.5px;font-weight:500}
+  .news .proof .avatars{margin-top:0}
+  .news .proof .avatars i{width:32px;height:32px;border-color:var(--lime)}
+
+  /* FINAL CTA + FOOTER */
+  footer{background:var(--dark);color:#fff;margin-top:120px;border-radius:48px 48px 0 0;padding:110px 0 40px;overflow:hidden;position:relative}
+  .final{text-align:center;max-width:820px;margin:0 auto 110px}
+  .final h2{font-size:clamp(52px,7vw,104px)}
+  .final h2 .serif{color:var(--lime)}
+  .final p{color:#8d8d88;font-size:18px;margin:22px 0 36px}
+  .store{display:flex;gap:12px;justify-content:center}
+  .store a{display:flex;align-items:center;gap:12px;background:#1f1f1f;border:1px solid #2e2e2e;padding:12px 22px;border-radius:14px;text-align:left;transition:background .3s}
+  .store a:hover{background:#2a2a2a}
+  .store a span{font-size:24px}
+  .store small{display:block;font-size:11px;color:#8d8d88}
+  .store b{font-size:16px}
+  .foot-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;border-top:1px solid #262626;padding-top:56px}
+  .foot-cols h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6d6d69;margin-bottom:18px}
+  .foot-cols a{display:block;color:#bdbdb8;margin-bottom:10px;font-size:15px}
+  .foot-cols a:hover{color:#fff}
+  .foot-cols .logo i{background:var(--lime)}
+  .foot-cols .logo i::before{border-color:var(--ink);border-right-color:transparent}
+  .foot-cols p.small{color:#8d8d88;font-size:14px;margin-top:16px;max-width:280px}
+  .foot-bottom{display:flex;justify-content:space-between;margin-top:56px;font-size:13px;color:#6d6d69}
+  .giant{font-size:clamp(120px,22vw,340px);font-weight:700;letter-spacing:-.08em;line-height:.8;text-align:center;margin-top:60px;margin-bottom:-60px;background:linear-gradient(180deg,#2a2a2a,#111 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+
+  /* CHECKOUT MODAL */
+  .overlay{position:fixed;inset:0;background:rgba(10,10,10,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:200;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .35s}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .checkout{width:880px;max-width:calc(100vw - 32px);background:#fff;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:.9fr 1.1fr;transform:translateY(30px) scale(.97);transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 60px 120px -30px rgba(0,0,0,.5)}
+  .overlay.open .checkout{transform:none}
+  .co-left{background:var(--bg);padding:40px}
+  .co-left .label{display:flex;align-items:center;gap:8px}
+  .co-left h3{font-size:44px;letter-spacing:-.05em;margin:14px 0 4px;line-height:1}
+  .co-left h3 small{font-size:16px;color:var(--muted);letter-spacing:0;font-weight:500}
+  .co-left .desc{color:var(--muted);font-size:14px;margin-bottom:28px}
+  .line-item{display:flex;justify-content:space-between;font-size:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .line-item.total{font-weight:700;border:none;font-size:16px}
+  .co-right{padding:40px;position:relative}
+  .co-close{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px}
+  .co-right h4{font-size:18px;letter-spacing:-.02em;margin-bottom:18px}
+  .wallet{width:100%;background:var(--ink);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:600;margin-bottom:18px;cursor:pointer}
+  .or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin-bottom:18px}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .co-right label{display:block;font-size:13px;font-weight:500;margin-bottom:6px;color:#3a3a37}
+  .inp{border:1px solid #dcdcd6;border-radius:12px;padding:13px 14px;font-size:15px;margin-bottom:14px;color:var(--ink);background:#fff;display:flex;justify-content:space-between;align-items:center}
+  .inp.focus{border-color:var(--violet);box-shadow:0 0 0 4px rgba(123,97,255,.15)}
+  .inp .cards{display:flex;gap:4px}
+  .inp .cards i{width:30px;height:20px;border-radius:4px;font-style:normal;font-size:8px;font-weight:800;display:grid;place-items:center;color:#fff}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grouped .inp{margin-bottom:0;border-radius:0}
+  .grouped .inp:first-child{border-radius:12px 12px 0 0}
+  .grouped .split .inp:first-child{border-radius:0 0 0 12px;border-top:none}
+  .grouped .split .inp:last-child{border-radius:0 0 12px 0;border-top:none;border-left:none}
+  .grouped .split{gap:0;margin-bottom:14px}
+  .pay{width:100%;margin-top:6px;padding:16px;border-radius:12px;border:none;background:var(--violet);color:#fff;font-size:16px;font-weight:600;cursor:pointer;transition:filter .3s}
+  .pay:hover{filter:brightness(1.1)}
+  .powered{text-align:center;font-size:12px;color:var(--muted);margin-top:16px}
+  .powered b{color:var(--ink)}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+  @media(max-width:1000px){
+    .wrap{padding:0 22px}
+    .links,.nav-cta a.login{display:none}
+    .f1,.f3{display:none}
+    .f2{left:0}.f4{right:0}
+    .bento{grid-template-columns:1fr}
+    .t1,.t2,.t3,.t4,.t5{grid-column:span 1}
+    .ai-chat{position:static;margin-top:24px}
+    .steps,.plans,.faq-grid,.news,.foot-cols,.checkout{grid-template-columns:1fr}
+    .sec-head{flex-direction:column;align-items:flex-start}
+    .news{padding:44px 28px}
+    .plan.pro{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#" class="logo"><i></i>orbit</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#" class="login">Log in</a>
+      <a href="#pricing" class="btn btn-dark">Get Orbit</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-blob hb1"></div>
+  <div class="hero-blob hb2"></div>
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="pill fade-up"><b>NEW</b> AI Coach 2.0 is here — meet your new accountability buddy →</span>
+      <h1 class="fade-up d1">Build habits that<br><span class="serif">actually</span> <span class="hl">stick.<svg viewBox="0 0 300 22" fill="none" preserveAspectRatio="none"><path d="M4 16C60 6 140 4 296 12" stroke="#d4f25a" stroke-width="9" stroke-linecap="round"/></svg></span></h1>
+      <p class="lead fade-up d2">Orbit turns tiny daily actions into lasting change. Track streaks, get gentle nudges, and watch your progress compound — one beautiful ring at a time.</p>
+      <div class="hero-ctas fade-up d3">
+        <a href="#pricing" class="btn btn-dark">Start 14-day free trial →</a>
+        <a href="#how" class="btn btn-light">▶&nbsp; Watch 60-sec demo</a>
+      </div>
+      <div class="hero-sub fade-up d3"><span>No credit card</span><span>Cancel anytime</span><span>iOS, Android &amp; Web</span></div>
+    </div>
+
+    <div class="stage fade-up d4">
+      <div class="float f1">
+        <div class="label">Weekly consistency</div>
+        <h5>87% <span style="font-size:14px;color:#6a9a00;letter-spacing:0">↑ 12%</span></h5>
+        <div class="bars">
+          <i style="height:45%;animation-delay:1.2s"></i><i style="height:62%;animation-delay:1.3s"></i><i style="height:50%;animation-delay:1.4s"></i><i class="hi" style="height:88%;animation-delay:1.5s"></i><i style="height:70%;animation-delay:1.6s"></i><i class="hi" style="height:96%;animation-delay:1.7s"></i><i style="height:76%;animation-delay:1.8s"></i>
+        </div>
+      </div>
+      <div class="float f2">
+        <div class="label">Last 50 days</div>
+        <div class="heat" id="heat"></div>
+      </div>
+
+      <div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="app-top"><div><small>Friday, Nov 27</small><h4>Morning, Alex ✨</h4></div><div class="avatar"></div></div>
+          <div class="week">
+            <div>M<b>23</b></div><div>T<b>24</b></div><div>W<b>25</b></div><div>T<b>26</b></div><div class="on">F<b>27</b></div><div>S<b>28</b></div><div>S<b>29</b></div>
+          </div>
+          <div class="ring-card">
+            <div class="ring"><svg viewBox="0 0 86 86"><circle class="r-bg" cx="43" cy="43" r="36"/><circle class="r-fg" cx="43" cy="43" r="36"/></svg><span>3/4</span></div>
+            <div><small>Today's progress</small><b>Almost there — one habit left!</b></div>
+          </div>
+          <div class="habit"><div class="ic" style="background:#eef9cc">💧</div><div><b>Drink 2L water</b><small>🔥 32 day streak</small></div><span class="check done">✓</span></div>
+          <div class="habit"><div class="ic" style="background:#ece8ff">🧘</div><div><b>Meditate 10 min</b><small>🔥 18 day streak</small></div><span class="check done">✓</span></div>
+          <div class="habit"><div class="ic" style="background:#ffe9e1">📖</div><div><b>Read 20 pages</b><small>🔥 9 day streak</small></div><span class="check done">✓</span></div>
+          <div class="habit"><div class="ic" style="background:#e1f3ff">🏃</div><div><b>Evening run</b><small>Due at 7:00 pm</small></div><span class="check"></span></div>
+        </div>
+      </div>
+
+      <div class="float f3">
+        <div class="toast"><span class="em">🧠</span><div><b>AI Coach</b><small style="color:var(--muted)">“You read more on days you meditate first. Try stacking them?”</small></div></div>
+      </div>
+      <div class="float f4">
+        <div class="toast"><span class="em">🔥</span><div><b>32-day streak!</b><small>Your longest one yet. Keep going.</small></div></div>
+        <div class="streak"><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- LOGOS -->
+<div class="logos">
+  <p>Loved by 400,000+ people building better routines — as featured in</p>
+  <div class="logo-row"><span>TechDaily</span><span>Mindful</span><span>Product Hunt</span><span>WELLNESS</span><span>Lifehacker</span></div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="label rv">Features</span><h2 class="rv d1">Everything you need.<br><span class="serif">Nothing</span> you don't.</h2></div>
+      <p class="rv d2">Designed with behavioural scientists to make showing up feel effortless — and missing a day feel totally okay.</p>
+    </div>
+    <div class="bento">
+      <div class="tile t1 rv" id="aiTile">
+        <span class="num">01</span>
+        <h3>An AI coach that<br>actually gets you.</h3>
+        <p>Orbit learns your rhythms and suggests the right habit, at the right time, in the right tone.</p>
+        <div class="ai-chat">
+          <div class="msg me">I keep skipping my morning run 😩</div>
+          <div class="msg ai">No stress! You're <b>3× more likely</b> to run after 6pm. Want me to move it?</div>
+          <div class="msg me"><span class="typing"><i></i><i></i><i></i></span></div>
+        </div>
+      </div>
+      <div class="tile t2 rv d1">
+        <span class="num" style="color:#3d4a12">02</span>
+        <h3>Streaks that forgive.</h3>
+        <p>Life happens. Freeze days keep your streak alive when you're sick or travelling.</p>
+        <div class="big-num">2<small>× longer</small></div>
+        <p style="font-size:13px;margin-top:6px">average streaks vs. other trackers</p>
+      </div>
+      <div class="tile t3 rv">
+        <span class="num">03</span>
+        <h3>Progress rings</h3>
+        <p>See your whole day at a glance. Close your rings, feel the dopamine.</p>
+        <div class="mini-rings"><i style="border-color:var(--lime)"></i><i style="border-color:var(--violet)"></i><i style="border-color:var(--coral)"></i><i style="border-color:var(--sky)"></i></div>
+      </div>
+      <div class="tile t4 rv d1">
+        <span class="num">04</span>
+        <h3>Smart reminders</h3>
+        <p>Nudges that adapt to your calendar, location and energy levels.</p>
+        <div class="widget"><div class="w-ic">◔</div><div><b>Time to stretch 🙆‍♀️</b><small>You've been sitting for 2h · now</small></div></div>
+      </div>
+      <div class="tile t5 rv d2">
+        <span class="num">05</span>
+        <h3>Accountability circles</h3>
+        <p>Build habits with friends. Cheer each other on, privately.</p>
+        <div class="avatars"><i style="background:linear-gradient(135deg,#ff7a59,#ffb199)"></i><i style="background:linear-gradient(135deg,#7b61ff,#c9bcff)"></i><i style="background:linear-gradient(135deg,#6cc4ff,#b8e4ff)"></i><i style="background:linear-gradient(135deg,#a8d02a,#d4f25a)"></i><span>+12 in your circle</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="steps-sec" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="label rv" style="color:#6d6d69">How it works</span><h2 class="rv d1">Three steps to a<br><span class="serif" style="color:var(--lime)">better you.</span></h2></div>
+      <p class="rv d2">No 40-page onboarding. No guilt trips. Just a calm, simple loop that works.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Pick a tiny habit</h3><p>Start with something so small it feels silly. Two push-ups. One page. A glass of water.</p></div>
+      <div class="step rv d1"><h3>Check it off daily</h3><p>One tap. Watch your ring fill, your streak grow, and your heatmap glow brighter every week.</p></div>
+      <div class="step rv d2"><h3>Let it compound</h3><p>Orbit gradually levels up your habits as they become automatic. Small wins, big change.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="label rv">Pricing</span><h2 class="rv d1">Simple pricing.<br><span class="serif">Serious</span> results.</h2></div>
+      <div class="toggle rv d2" id="toggle">
+        <span class="knob"></span>
+        <button class="on" data-p="m">Monthly</button>
+        <button data-p="y">Yearly <span class="save">−40%</span></button>
+      </div>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <h3>Starter</h3>
+        <p class="desc">For dipping your toes into better routines.</p>
+        <div class="price"><b>$0</b><span>/ forever</span></div>
+        <ul><li>Up to 3 habits</li><li>Streaks &amp; progress rings</li><li>Daily reminders</li><li>iOS, Android &amp; Web</li></ul>
+        <button class="btn btn-light">Get started free</button>
+      </div>
+      <div class="plan pro rv d1">
+        <h3>Pro <span class="tag">Most popular</span></h3>
+        <p class="desc">For people serious about lasting change.</p>
+        <div class="price"><b data-m="$8" data-y="$4.80">$8</b><span class="per">/ month</span></div>
+        <ul><li>Unlimited habits</li><li>AI Coach 2.0</li><li>Streak freeze days</li><li>Advanced stats &amp; heatmaps</li><li>Home-screen widgets</li></ul>
+        <button class="btn btn-lime buy" data-plan="Pro">Start free trial →</button>
+      </div>
+      <div class="plan rv d2">
+        <h3>Circle</h3>
+        <p class="desc">For couples, friends and small teams.</p>
+        <div class="price"><b data-m="$18" data-y="$10.80">$18</b><span class="per">/ month</span></div>
+        <ul><li>Everything in Pro</li><li>Up to 6 members</li><li>Shared challenges</li><li>Group leaderboards</li></ul>
+        <button class="btn btn-dark buy" data-plan="Circle">Start free trial →</button>
+      </div>
+    </div>
+    <div class="secure rv"><span class="lock">🔒</span>Secure checkout powered by <b style="color:var(--ink)">Stripe</b> <span class="test-badge">TEST MODE</span> · 30-day money-back guarantee</div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="label rv">Wall of love</span><h2 class="rv d1">4.9 ★ from<br><span class="serif">120k reviews.</span></h2></div>
+      <p class="rv d2">Real people, real streaks. Here's what happens when tiny habits stick around.</p>
+    </div>
+  </div>
+  <div class="marquee">
+    <div class="track" id="track">
+      <div class="tcard"><span class="streak-tag">🔥 214 days</span><p>“I've tried every habit app out there. Orbit is the first one I still open after the first week.”</p><div class="who"><i style="background:linear-gradient(135deg,#ff7a59,#ffb199)"></i><div><b>Maya Chen</b><small>Product designer</small></div></div></div>
+      <div class="tcard"><span class="streak-tag">🔥 98 days</span><p>“The AI coach noticed I sleep better when I journal. Genuinely life-changing insight.”</p><div class="who"><i style="background:linear-gradient(135deg,#7b61ff,#c9bcff)"></i><div><b>Daniel Ortiz</b><small>Founder, Lumen</small></div></div></div>
+      <div class="tcard"><span class="streak-tag">🔥 365 days</span><p>“One full year of reading every day. 41 books. I still can't believe it.”</p><div class="who"><i style="background:linear-gradient(135deg,#6cc4ff,#b8e4ff)"></i><div><b>Olivia Brooks</b><small>Teacher</small></div></div></div>
+      <div class="tcard"><span class="streak-tag">🔥 57 days</span><p>“Freeze days are genius. Missing one day doesn't make me quit anymore.”</p><div class="who"><i style="background:linear-gradient(135deg,#a8d02a,#d4f25a)"></i><div><b>Lukas Weber</b><small>Software engineer</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:60px">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <span class="label rv">FAQ</span>
+      <h2 class="rv d1">Questions?<br><span class="serif">Answers.</span></h2>
+      <p class="rv d2">Can't find what you're looking for? Our team usually replies in under an hour.</p>
+      <a href="#" class="btn btn-dark rv d3">Chat with us →</a>
+    </div>
+    <div class="rv d1">
+      <details open><summary>Is there really a free trial?<span class="pm"></span></summary><p>Yes! Every paid plan starts with 14 days free. No credit card required to start, and we'll remind you 3 days before the trial ends.</p></details>
+      <details><summary>What happens if I miss a day?<span class="pm"></span></summary><p>Nothing dramatic. Pro members get freeze days that protect their streak automatically, and our AI Coach helps you bounce back without guilt.</p></details>
+      <details><summary>Can I cancel anytime?<span class="pm"></span></summary><p>Absolutely. Cancel in two taps from Settings. If you're not happy within 30 days, we'll refund you in full.</p></details>
+      <details><summary>Is my data private?<span class="pm"></span></summary><p>Your habits are yours. Data is encrypted end-to-end, never sold, and you can export or delete everything at any time.</p></details>
+      <details><summary>Does Orbit work with Apple Health?<span class="pm"></span></summary><p>Yes — Orbit syncs with Apple Health and Google Fit to auto-complete habits like steps, sleep and workouts.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="wrap">
+  <div class="news rv">
+    <div>
+      <span class="label" style="color:#3d4a12">The Tiny Wins Letter</span>
+      <h2 style="margin-top:16px">One small idea.<br><span class="serif">Every Sunday.</span></h2>
+      <p>Science-backed tips on habits, focus and rest — in a 3-minute read. Join 85,000 readers.</p>
+    </div>
+    <form onsubmit="return false">
+      <div class="field"><input placeholder="you@email.com"><button class="btn btn-dark">Subscribe</button></div>
+      <div class="consent"><i>✓</i>I agree to receive the weekly newsletter. Unsubscribe anytime — no spam, ever.</div>
+      <div class="proof"><div class="avatars"><i style="background:linear-gradient(135deg,#ff7a59,#ffb199)"></i><i style="background:linear-gradient(135deg,#7b61ff,#c9bcff)"></i><i style="background:linear-gradient(135deg,#6cc4ff,#b8e4ff)"></i></div><span style="margin-left:10px">“The only newsletter I actually open.”</span></div>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="final">
+      <h2 class="rv">Your future self<br>says <span class="serif">thank you.</span></h2>
+      <p class="rv d1">Start today. It only takes one tiny habit.</p>
+      <div class="store rv d2">
+        <a href="#"><span>◉</span><div><small>Download on the</small><b>App Store</b></div></a>
+        <a href="#"><span>▶</span><div><small>Get it on</small><b>Google Play</b></div></a>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div><a href="#" class="logo" style="color:#fff"><i></i>orbit</a><p class="small">Tiny habits, big orbits. Made with care by a small remote team.</p></div>
+      <div><h4>Product</h4><a href="#">Features</a><a href="#">Pricing</a><a href="#">AI Coach</a><a href="#">Changelog</a></div>
+      <div><h4>Company</h4><a href="#">About</a><a href="#">Careers</a><a href="#">Blog</a><a href="#">Press</a></div>
+      <div><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a><a href="#">Contact</a></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Orbit Labs Inc.</span><span>Made for slow, steady progress ◔</span></div>
+    <div class="giant">orbit</div>
+  </div>
+</footer>
+
+<!-- CHECKOUT MODAL (demo) -->
+<div class="overlay" id="overlay">
+  <div class="checkout">
+    <div class="co-left">
+      <div class="label">◔ Orbit <span class="test-badge">TEST MODE</span></div>
+      <h3><span id="coPrice">$8</span> <small id="coPer">/ month</small></h3>
+      <p class="desc">Orbit <span id="coPlan">Pro</span> · 14-day free trial, then billed <span id="coCycle">monthly</span></p>
+      <div class="line-item"><span>Orbit <span class="coPlan2">Pro</span></span><span id="coLine">$8.00</span></div>
+      <div class="line-item"><span>Free trial (14 days)</span><span>−100%</span></div>
+      <div class="line-item"><span>Tax</span><span>$0.00</span></div>
+      <div class="line-item total"><span>Due today</span><span>$0.00</span></div>
+    </div>
+    <div class="co-right">
+      <button class="co-close" id="coClose">✕</button>
+      <h4>Pay with card</h4>
+      <button class="wallet">Pay with wallet</button>
+      <div class="or">or pay with card</div>
+      <label>Email</label>
+      <div class="inp">alex@example.com</div>
+      <label>Card information</label>
+      <div class="grouped">
+        <div class="inp focus">4242 4242 4242 4242<span class="cards"><i style="background:#1a1f71">VISA</i><i style="background:#eb001b">MC</i></span></div>
+        <div class="split"><div class="inp">12 / 34</div><div class="inp">123</div></div>
+      </div>
+      <label>Name on card</label>
+      <div class="inp">Alex Morgan</div>
+      <button class="pay">Start trial</button>
+      <div class="powered">🔒 Powered by <b>Stripe</b> · test card, no real charge</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  // heatmap
+  const heat=document.getElementById('heat');
+  for(let i=0;i<50;i++){const c=document.createElement('i');const r=Math.random()+i/90;c.className=r>1.1?'c':r>.8?'b':r>.45?'a':'';heat.appendChild(c)}
+
+  // duplicate testimonials for seamless marquee
+  const track=document.getElementById('track');track.innerHTML+=track.innerHTML;
+
+  // pricing toggle
+  let cycle='m';
+  const tg=document.getElementById('toggle'),knob=tg.querySelector('.knob'),btns=tg.querySelectorAll('button');
+  function place(b){knob.style.width=b.offsetWidth+'px';knob.style.left=b.offsetLeft+'px'}
+  btns.forEach(b=>b.onclick=()=>{
+    btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');place(b);cycle=b.dataset.p;
+    document.querySelectorAll('.price b[data-m]').forEach(p=>{p.classList.add('flip');setTimeout(()=>{p.textContent=p.dataset[cycle];p.classList.remove('flip')},250)});
+    document.querySelectorAll('.per').forEach(p=>p.textContent=cycle==='m'?'/ month':'/ mo, billed yearly');
+  });
+  window.addEventListener('load',()=>place(btns[0]));
+
+  // checkout modal
+  const ov=document.getElementById('overlay');
+  document.querySelectorAll('.buy').forEach(b=>b.onclick=()=>{
+    const price=b.closest('.plan').querySelector('.price b').textContent;
+    document.getElementById('coPrice').textContent=price;
+    document.getElementById('coPlan').textContent=b.dataset.plan;
+    document.querySelector('.coPlan2').textContent=b.dataset.plan;
+    document.getElementById('coLine').textContent=price+'.00'.slice(price.includes('.')?3:0);
+    document.getElementById('coCycle').textContent=cycle==='m'?'monthly':'yearly';
+    document.getElementById('coPer').textContent='/ month';
+    ov.classList.add('open');
+  });
+  document.getElementById('coClose').onclick=()=>ov.classList.remove('open');
+  ov.onclick=e=>{if(e.target===ov)ov.classList.remove('open')};
+
+  // nav border on scroll
+  addEventListener('scroll',()=>document.getElementById('nav').style.borderColor=scrollY>20?'rgba(18,18,18,.08)':'transparent');
+</script>
+</body>
+</html>

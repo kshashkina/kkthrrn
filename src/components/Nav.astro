@@ -1,0 +1,31 @@
+---
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const p = home ? '' : '/';
+const links = [
+  ['01', 'About', `${p}#about`],
+  ['02', 'Work', '/work/'],
+  ['03', 'Services', `${p}#services`],
+  ['04', 'Process', `${p}#process`],
+  ['05', 'Pricing', `${p}#pricing`],
+];
+---
+<header class="nav">
+  <a href="/" class="logo" aria-label="KKTHRRN, home">KKTHRRN<span class="dot">●</span></a>
+  <span class="clock" tabindex="0" aria-describedby="tz-tip">Kyiv <time data-clock>--:--</time> <span class="clock-status" data-clock-status></span>
+    <span class="tz-tip" id="tz-tip" role="tooltip" data-tz-tip></span>
+  </span>
+  <nav class="nav-links" id="site-menu" aria-label="Main">
+    {links.map(([n, label, href]) => (
+      <a href={href}><span class="n">({n})</span> {label}</a>
+    ))}
+    <a href={`${p}#brief`} class="btn btn-ink nav-cta">Start a project ↗</a>
+    <p class="menu-contact">
+      <a href="mailto:kate.shashkina.ks@gmail.com">kate.shashkina.ks@gmail.com</a>
+      <a href="https://www.linkedin.com/in/kateryna-shashkina/" rel="noopener">LinkedIn ↗</a>
+    </p>
+  </nav>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="site-menu">
+    <span class="burger-open">Menu</span><span class="burger-close">Close</span>
+  </button>
+</header>

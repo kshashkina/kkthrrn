@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Shot from '../../components/Shot.astro';
+
+export async function getStaticPaths() {
+  const works = await getCollection('work');
+  return works.map((w) => ({ params: { slug: w.id }, props: { w } }));
+}
+
+const { w } = Astro.props;
+const d = w.data;
+const { Content } = await render(w);
+const n = String(d.order).padStart(2, '0');
+const visit = d.live ?? d.demo;
+---
+<Base title={`${d.title} — case study · KKTHRRN`} description={d.line}>
+  <header class="case-head">
+    <p class="crumbs"><a href="/">Home</a> / <a href="/work/">Work</a> / {n}</p>
+    <div class="read-progress" aria-hidden="true"></div>
+    <h1 class="h-page" data-vt-title={w.id}>{d.title}<span class="accent">.</span></h1>
+    <p class="page-lede">{d.line}</p>
+    <dl class="case-meta">
+      <div><dt>Role</dt><dd>{d.role}</dd></div>
+      <div><dt>Type</dt><dd>{d.kind}{d.concept && ' · Concept project'}</dd></div>
+      <div><dt>Stack</dt><dd>{d.stack}</dd></div>
+      <div><dt>{d.live ? 'Live' : 'Demo'}</dt><dd>{visit && <a href={visit} rel={d.live ? 'noopener' : undefined}>{d.live ? d.url : 'Open the demo'} ↗</a>}</dd></div>
+    </dl>
+  </header>
+
+  <div class="case-shots">
+    <Shot src={d.preview} alt={`${d.title} — the full homepage on desktop`} url={d.url} eager video={d.video} vt={w.id} wheel />
+    <Shot src={d.previewMobile} alt={`${d.title} — the homepage on a phone`} phone eager video={d.videoMobile} wheel />
+    <p class="case-hint">{d.video ? 'Drag the screen to rewind the recording.' : 'Scroll inside the windows to see the whole site.'} Or <a href={d.demo ?? d.live}>open the {d.live ? 'live site' : 'demo'} ↗</a></p>
+  </div>
+
+  {d.stats.length > 0 && (
+    <section class="case-stats" aria-label="In numbers">
+      {d.stats.map((s) => <div data-reveal><p class="stat-v">{s.value}</p><p class="stat-l">{s.label}</p></div>)}
+    </section>
+  )}
+
+  <article class="case-body">
+    <Content />
+    <div class="case-end">
+      {d.concept && <p class="concept-note">This is a concept project: the business is fictional, the design and code are real. It shows what I'd build for a client in this field.</p>}
+      <div class="btn-row">
+        {visit && <a class="btn btn-accent btn-lg" href={visit} rel={d.live ? 'noopener' : undefined}>{d.live ? `Visit ${d.url}` : 'Try the live demo'} ↗</a>}
+        <a class="btn btn-line btn-lg" href="/#brief">Start a project like this</a>
+      </div>
+    </div>
+  </article>
+
+</Base>

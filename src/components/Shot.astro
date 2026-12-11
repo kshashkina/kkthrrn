@@ -1,0 +1,34 @@
+---
+/**
+ * A real full-page screenshot (or a screen recording) inside a browser or phone frame.
+ * It scrolls by itself while visible; hover pauses it and you can drag it up and down with the mouse.
+ * A scroll bar on the right shows there is more and can be dragged.
+ * With `wheel` (case pages) the mouse wheel scrolls inside too, and hands over to the page at the top
+ * and bottom, so it never traps the visitor. Elsewhere the wheel and touch always scroll the page.
+ * prefers-reduced-motion: no auto-scroll, dragging still works.
+ */
+interface Props { src: string; alt: string; url?: string; phone?: boolean; eager?: boolean; class?: string; video?: string; vt?: string; wheel?: boolean }
+const { src, alt, url = '', phone = false, eager = false, class: cls = '', video, vt, wheel = false } = Astro.props;
+const hint = video ? 'Drag to rewind' : wheel ? 'Scroll or drag' : 'Drag to explore';
+const rail = !video;
+const poster = video ? video.replace('.mp4', '-poster.jpg') : undefined;
+const media = video
+  ? `<video src="${video}" poster="${poster}" muted loop playsinline preload="none" aria-label="${alt}"></video>`
+  : `<img src="${src}" alt="${alt}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" draggable="false" />`;
+---
+{phone ? (
+  <div class={`shot shot-phone ${cls}`}>
+    <div class={video ? 'scrub' : 'scroller'} data-wheel={wheel ? '' : undefined} set:html={media} />
+    {rail && <span class="rail" aria-hidden="true"><i /></span>}
+    <span class="shot-hint" aria-hidden="true">{hint}</span>
+  </div>
+) : (
+  <div class={`shot shot-browser ${cls}`} data-vt-shot={vt}>
+    <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>{url}</span></div>
+    <div class="viewport">
+      <div class={video ? 'scrub' : 'scroller'} data-wheel={wheel ? '' : undefined} set:html={media} />
+      {rail && <span class="rail" aria-hidden="true"><i /></span>}
+      <span class="shot-hint" aria-hidden="true">{hint}</span>
+    </div>
+  </div>
+)}

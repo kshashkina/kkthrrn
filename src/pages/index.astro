@@ -1,0 +1,258 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Shot from '../components/Shot.astro';
+import BriefForm from '../components/BriefForm';
+
+const works = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+
+const skills = [
+  { tag: 'Design', num: '2', title: 'years as Head of Design', sub: 'University magazine · 10,000 followers', detail: 'I led the whole visual side of the magazine: identity, covers, layouts and social media — and watched it grow into a real audience.' },
+  { tag: 'Code', num: '4', title: 'years building websites', sub: '20+ sites shipped since my first year at university', detail: 'From small business pages to products that grew and are live today. React, TypeScript, Astro, accounts, payments, many languages.' },
+  { tag: 'Analytics', num: '2', title: 'years as a product analyst', sub: 'Commercial experience at a Ukrainian product company', detail: 'Metrics and user behaviour. I plan every page around what visitors actually do, not what looks nice in a mock-up.' },
+];
+
+const services = [
+  ['Landing pages', 'For launches, products and campaigns. Built to convert, fast on any phone.'],
+  ['Business websites', 'Cafés, studios, shops. Menus, bookings and online ordering.'],
+  ['Web apps', 'Accounts, editors, payments, many languages. Real products.'],
+  ['Redesign & care', 'A fresh look for an old site, and updates so it never goes stale.'],
+];
+
+const steps = [
+  ['Brief', 'Five minutes. Tell me about your business and what you need.', 'Day 1'],
+  ['Design', 'You get a homepage design to react to, and we polish it together.', 'Week 1'],
+  ['Build', 'Every page, form and feature, tested on real phones.', 'Weeks 2–3'],
+  ['Launch', 'Live on your domain, registered in your name. Often sooner than three weeks.', 'End of week 3'],
+];
+
+const plans = [
+  { name: 'Landing', for: 'One page for a launch, product, event or small business', price: 'from $600',
+    items: ['One page, up to 6 sections', 'Custom design in your brand', 'Made for phones first', 'Contact form, map and social links', 'Basic SEO and launch on your domain'],
+    extras: ['Online ordering or delivery link', 'Animations', 'Extra languages', 'Copywriting help'],
+    note: 'Price grows with sections, features and content.' },
+  { name: 'Website', for: 'A multi-page site for a business — most popular', price: 'from $1,500',
+    items: ['Everything in Landing', 'Up to 5 pages', 'Menu, catalogue or services pages', 'Booking or enquiry forms', 'Google Business and analytics setup'],
+    extras: ['Online ordering for pickup or delivery', 'Online shop and card payments', 'An editor for menu and prices', 'More pages or languages'],
+    note: 'Ordering and shops are quoted after the brief.' },
+  { name: 'Custom', for: 'Web apps, products and sites that do something special', price: 'from $3,000',
+    items: ['Product and UX design', 'Accounts and sign-in', 'Payments and subscriptions', 'Rich animation and interaction', 'Built to grow with you'],
+    extras: ['Admin dashboards', 'Integrations with your tools', 'Many languages', 'Ongoing development'],
+    note: 'Scoped together, priced per project.' },
+  { name: 'Care plan', for: 'After launch, so you never have to think about it', price: 'from $60 / mo',
+    items: ['Text, menu and price updates', 'Backups and security updates', 'Hosting and domain looked after', 'Reply within one working day'],
+    extras: ['Monthly design refresh', 'New sections and pages', 'Priority support'],
+    note: 'Monthly, cancel any time.' },
+];
+
+const titleLines = [['Designed', 'with', 'taste.'], ['Built', 'like', 'a', 'product.']];
+const marquee1 = ['Landing pages', 'Business websites', 'Web apps', 'Online shops & ordering', 'Redesigns', 'Care after launch'];
+const marquee2 = ['KKTHRRN', 'DESIGN', 'CODE', 'LAUNCH'];
+---
+<Base home>
+  <header class="hero grid" id="top">
+    <div class="hero-copy">
+      <p class="kicker"><span class="pulse">●</span> Taking new projects · Designer &amp; developer</p>
+      <h1 class="hero-title" aria-label="Designed with taste. Built like a product." data-weight>
+        {titleLines.map((line) => (
+          <span class="line" aria-hidden="true">{line.map((word, wi) => (
+            <Fragment><span class="w">{[...word].map((c) => <span class={c === '.' ? 'ch accent' : 'ch'}>{c}</span>)}</span>{wi < line.length - 1 && ' '}</Fragment>
+          ))}</span>
+        ))}
+      </h1>
+      <p class="hero-lede">I'm Kateryna — kkthrrn on the internet. I design and build websites for small businesses and new products, from the first sketch to launch and long after.</p>
+      <div class="btn-row">
+        <a href="#brief" class="btn btn-accent btn-lg">Start a project ↗</a>
+        <a href="/work/" class="btn btn-line btn-lg">See all work</a>
+      </div>
+    </div>
+    <div class="badge-stage" data-badge>
+      <svg class="lanyard" aria-hidden="true">
+        <path class="lan-band" id="lan-path" d="" />
+        <text class="lan-text"><textPath href="#lan-path" startOffset="6">{'KKTHRRN ● '.repeat(8)}</textPath></text>
+      </svg>
+      <figure class="badge" data-cursor="Grab me">
+        <span class="badge-ring" aria-hidden="true"></span>
+        <span class="badge-clip" aria-hidden="true"></span>
+        <span class="badge-slot" aria-hidden="true"></span>
+        <div class="badge-top"><span>KKTHRRN<span class="accent">●</span></span><span>Pass · 2026</span></div>
+        <img src="/kateryna.jpg" alt="Kateryna, designer and developer" width="608" height="608" draggable="false" />
+        <figcaption>
+          <p class="badge-name">Kateryna</p>
+          <p class="badge-role">Designer &amp; developer</p>
+          <p class="badge-foot"><span>Kyiv, UA</span><span><i>●</i> Taking projects</span></p>
+        </figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="mq mq-accent"><div class="mq-in">{[0, 1, 2, 3].map(() => marquee1.map((t) => <span>{t} <i>✦</i> </span>))}</div></div>
+    <div class="mq mq-ink"><div class="mq-in mq-rev">{[0, 1, 2, 3, 4, 5].map(() => marquee2.map((t) => <span>{t} <i>✦</i> </span>))}</div></div>
+  </div>
+
+  <section id="about" class="section grid">
+    <p class="label span-12">(01) About</p>
+    <h2 class="h-about span-10" data-reveal>I think like a designer, build like an engineer and measure like an analyst<span class="accent">.</span></h2>
+    <div class="skills span-12" data-skills>
+      {skills.map((s, i) => (
+        <button type="button" class={`skill ${i === 0 ? 'is-on' : ''}`} aria-expanded={i === 0 ? 'true' : 'false'}>
+          <span class="skill-tag">{s.tag}</span>
+          <span class="skill-num">{s.num}</span>
+          <span class="skill-title">{s.title}</span>
+          <span class="skill-sub">{s.sub}</span>
+          <span class="skill-detail">{s.detail}</span>
+          <span class="skill-hint">Hover to read more ↗</span>
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <section id="work" class="section">
+    <div class="sec-head no-rule">
+      <h2 class="h-sec">(02) Selected work</h2>
+      <a href="/work/" class="link-strong">All projects ↗</a>
+    </div>
+    <div class="work-index grid">
+      <ol class="work-list" data-worklist>
+        {works.map((w, i) => (
+          <li>
+            <a href={`/work/${w.id}/`} class={`work-row ${i === 0 ? 'is-on' : ''}`} data-i={i} data-cursor="View ↗">
+              <span class="n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="work-name" data-vt-title={w.id}>{w.data.title}</span>
+              <span class="work-kind">{w.data.kind} · {w.data.year}</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <div class="work-preview" aria-hidden="true">
+        {works.map((w, i) => (
+          <div class={`wp ${i === 0 ? 'is-on' : ''}`} data-i={i}>
+            <Shot src={w.data.preview} alt="" url={w.data.url} eager={i === 0} video={w.data.video} vt={w.id} />
+            <div class="wp-cap"><span>{w.data.title}</span><span class="accent-2">{w.data.fact}</span></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <h2 class="h-sec sec-head no-rule">(03) What I make</h2>
+    <div class="svc-grid">
+      {services.map(([t, d], i) => (
+        <a href="#brief" class="svc" data-reveal>
+          <span class="svc-top">0{i + 1}<span class="svc-a">↗</span></span>
+          <span class="svc-title">{t}</span>
+          <span class="svc-p">{d}</span>
+        </a>
+      ))}
+    </div>
+    <a href="#brief" class="svc svc-more">
+      <span class="svc-more-t">…and much more<span class="accent">.</span></span>
+      <span class="svc-p">Have something unusual in mind? If you can describe it, we can figure it out together.</span>
+      <span class="svc-a">↗</span>
+    </a>
+  </section>
+
+  <section id="process" class="process">
+    <div class="sec-head sec-head-dark">
+      <h2 class="h-sec">(04) How it works</h2>
+      <p>Everything happens by email, at a time that suits you. No calls needed.</p>
+    </div>
+    <ol class="steps" data-steps>
+      {steps.map(([t, d, when], i) => (
+        <li data-reveal>
+          <span class="step-dot" aria-hidden="true"></span>
+          <p class="step-n">0{i + 1}</p>
+          <p class="step-t">{t}</p>
+          <p class="step-d">{d}</p>
+          <p class="step-w">{when}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="pricing" class="section">
+    <div class="sec-head no-rule">
+      <h2 class="h-sec">(05) Pricing</h2>
+      <p>One fixed price, agreed before I start. The site, domain and code are yours.</p>
+    </div>
+    <div class="plans">
+      {plans.map((pl, i) => (
+        <details class="plan" name="plan">
+          <summary>
+            <span class="n">0{i + 1}</span>
+            <span class="plan-name">{pl.name}</span>
+            <span class="plan-for">{pl.for}</span>
+            <span class="plan-price">{pl.price}</span>
+            <span class="plan-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="plan-body">
+            <div>
+              <p class="label">What's included</p>
+              <ul class="ticks">{pl.items.map((it) => <li>{it}</li>)}</ul>
+            </div>
+            <div>
+              <p class="label">Can be added</p>
+              <ul class="pluses">{pl.extras.map((it) => <li>{it}</li>)}</ul>
+            </div>
+            <div class="plan-cta">
+              <a href="#brief" class="btn btn-ink">Get a quote ↗</a>
+              <p>{pl.note}</p>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+    <p class="fineprint">Prices are starting points. After your brief I send a fixed quote with exactly what's included — so you know the final price before any work starts.</p>
+    <div class="founding" data-reveal>
+      <p class="founding-k"><span class="pulse">●</span> Only a few spots left</p>
+      <p class="founding-t">Founding clients get 30% off.</p>
+      <p>My first clients get a lower price in return for an honest review and permission to show the project here.</p>
+      <a href="#brief" class="btn btn-ink">Claim a spot ↗</a>
+    </div>
+  </section>
+
+  <section id="brief" class="section brief-wrap grid">
+    <div class="brief-head">
+      <p class="label">(06) Brief</p>
+      <h2 class="h-brief">Let's build yours<span class="accent">.</span></h2>
+      <p class="brief-sub">Two minutes, five questions. Tell me what you have in mind — I'll come back within a day with first ideas and a fixed price.</p>
+      <p class="brief-direct">Prefer plain email? <a href="mailto:kate.shashkina.ks@gmail.com">kate.shashkina.ks@gmail.com</a></p>
+    </div>
+    <BriefForm client:visible />
+  </section>
+</Base>
+
+<script>
+  import { initBadge } from '../scripts/badge';
+  // About cards: hover, focus or tap to open
+  const skills = [...document.querySelectorAll<HTMLButtonElement>('[data-skills] .skill')];
+  const pick = (el: HTMLButtonElement) => skills.forEach((s) => {
+    const on = s === el;
+    s.classList.toggle('is-on', on);
+    s.setAttribute('aria-expanded', String(on));
+  });
+  skills.forEach((s) => ['mouseenter', 'focus', 'click'].forEach((ev) => s.addEventListener(ev, () => pick(s))));
+
+  // Selected work: hover a row to swap the live preview
+  const rows = [...document.querySelectorAll<HTMLAnchorElement>('[data-worklist] .work-row')];
+  const panes = [...document.querySelectorAll<HTMLElement>('.work-preview .wp')];
+  const show = (i: string) => {
+    rows.forEach((r) => r.classList.toggle('is-on', r.dataset.i === i));
+    panes.forEach((p) => {
+      const on = p.dataset.i === i;
+      p.classList.toggle('is-on', on);
+      const v = p.querySelector('video');
+      if (!v) return;
+      if (on && !matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
+      else v.pause();
+    });
+  };
+  rows.forEach((r) => ['mouseenter', 'focus'].forEach((ev) => r.addEventListener(ev, () => show(r.dataset.i!))));
+
+  // Portrait: tap toggles colour on touch screens
+  const badge = document.querySelector<HTMLElement>('[data-badge]');
+  if (badge) initBadge(badge);
+</script>
