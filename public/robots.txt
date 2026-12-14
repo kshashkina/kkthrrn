@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+# Demo sites are concept work with fictional businesses — keep them out of search results.
+Disallow: /demos/
+
+Sitemap: https://kkthrrn.space/sitemap-index.xml
