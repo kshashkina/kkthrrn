@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { burst, HELLO } from '../scripts/burst';
 
 const TYPES = ['Landing page', 'Website', 'Web app', 'Redesign', 'Not sure yet'];
 const FEATS = ['Online ordering', 'Bookings', 'Online shop', 'Payments', 'Several languages', 'Animations', 'Blog', 'Editable menu or prices'];
@@ -59,11 +58,7 @@ export function Done({ title, name, text, steps, sticker = 'Received' }: {
     if (!el) return;
     el.focus({ preventScroll: true });
     const r = el.getBoundingClientRect();
-    const move = r.top < 80 || r.top > innerHeight * 0.6;
-    if (move) el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    // Words fly out of the title once it has settled on screen.
-    const t = setTimeout(() => burst(el.querySelector('.brief-done-title'), HELLO, { count: 18 }), move ? 650 : 150);
-    return () => clearTimeout(t);
+    if (r.top < 80 || r.top > innerHeight * 0.6) el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }, []);
   const first = name.trim().split(/\s+/)[0];
   const words = `${title}, ${first}`.split(' ');
