@@ -27,4 +27,21 @@ const work = defineCollection({
   }),
 });
 
-export const collections = { work };
+// Client reviews: one file per review, added after the client sends the /review form.
+const reviews = defineCollection({
+  loader: glob({ pattern: '[^_]*.md', base: './src/content/reviews' }),
+  schema: z.object({
+    name: z.string(),
+    role: z.string().optional(),
+    business: z.string(),
+    city: z.string().optional(),
+    url: z.url().optional(),
+    rating: z.number().min(1).max(5).default(5),
+    quote: z.string(),
+    work: z.string().optional(),
+    date: z.coerce.date(),
+    order: z.number().default(0),
+  }),
+});
+
+export const collections = { work, reviews };

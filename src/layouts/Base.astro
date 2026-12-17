@@ -3,11 +3,12 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 
-interface Props { title?: string; description?: string; home?: boolean }
+interface Props { title?: string; description?: string; home?: boolean; noindex?: boolean }
 const {
   title = 'KKTHRRN — Kateryna, designer & developer',
   description = 'Kateryna (kkthrrn) designs and builds websites for small businesses and new products: landing pages, business websites with online ordering, web apps and redesigns.',
   home = false,
+  noindex = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -19,6 +20,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

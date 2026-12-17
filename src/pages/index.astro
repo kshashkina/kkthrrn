@@ -3,8 +3,12 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Shot from '../components/Shot.astro';
 import BriefForm from '../components/BriefForm';
+import Reviews from '../components/Reviews.astro';
 
 const works = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const reviews = (await getCollection('reviews')).sort((a, b) => a.data.order - b.data.order);
+// Section numbers shift by one once there are reviews to show.
+const briefN = reviews.length ? '(07)' : '(06)';
 
 const skills = [
   { tag: 'Design', num: '2', title: 'years as Head of Design', sub: 'University magazine · 10,000 followers', detail: 'I led the whole visual side of the magazine: identity, covers, layouts and social media — and watched it grow into a real audience.' },
@@ -214,9 +218,11 @@ const marquee2 = ['KKTHRRN', 'DESIGN', 'CODE', 'LAUNCH'];
     </div>
   </section>
 
+  <Reviews reviews={reviews} label="(06) Kind words" />
+
   <section id="brief" class="section brief-wrap grid">
     <div class="brief-head">
-      <p class="label">(06) Brief</p>
+      <p class="label">{briefN} Brief</p>
       <h2 class="h-brief">Let's build yours<span class="accent">.</span></h2>
       <p class="brief-sub">Two minutes, five questions. Tell me what you have in mind — I'll come back within a day with first ideas and a fixed price.</p>
       <p class="brief-direct">Prefer plain email? <a href="mailto:kate.shashkina.ks@gmail.com">kate.shashkina.ks@gmail.com</a></p>

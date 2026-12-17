@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import ReviewForm from '../components/ReviewForm';
+---
+<Base title="Leave a review — KKTHRRN" description="Share how working together went." noindex>
+  <section class="section brief-wrap grid review-wrap">
+    <div class="brief-head">
+      <p class="label">Review</p>
+      <h1 class="h-brief">How did it go<span class="accent">?</span></h1>
+      <p class="brief-sub">Thank you for trusting me with your site. A few honest words help other small businesses decide — and help me a lot.</p>
+      <p class="brief-direct">Short on time? Only “The result” and “Working together” are required.</p>
+    </div>
+    <ReviewForm client:load />
+  </section>
+</Base>

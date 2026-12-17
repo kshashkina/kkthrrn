@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Shot from '../../components/Shot.astro';
+import Reviews from '../../components/Reviews.astro';
 
 export async function getStaticPaths() {
   const works = await getCollection('work');
@@ -13,6 +14,7 @@ const d = w.data;
 const { Content } = await render(w);
 const n = String(d.order).padStart(2, '0');
 const visit = d.live ?? d.demo;
+const reviews = (await getCollection('reviews')).filter((r) => r.data.work === w.id);
 ---
 <Base title={`${d.title} — case study · KKTHRRN`} description={d.line}>
   <header class="case-head">
@@ -39,6 +41,8 @@ const visit = d.live ?? d.demo;
       {d.stats.map((s) => <div data-reveal><p class="stat-v">{s.value}</p><p class="stat-l">{s.label}</p></div>)}
     </section>
   )}
+
+  <Reviews reviews={reviews} />
 
   <article class="case-body">
     <Content />

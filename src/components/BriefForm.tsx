@@ -1,4 +1,5 @@
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { burst, HELLO } from '../scripts/burst';
 
 const TYPES = ['Landing page', 'Website', 'Web app', 'Redesign', 'Not sure yet'];
 const FEATS = ['Online ordering', 'Bookings', 'Online shop', 'Payments', 'Several languages', 'Animations', 'Blog', 'Editable menu or prices'];
@@ -10,7 +11,7 @@ const FORMSPREE = import.meta.env.PUBLIC_FORMSPREE_ID as string | undefined;
 type Status = 'idle' | 'sending' | 'sent' | 'mail' | 'error';
 
 /** An inline input that grows with its text, so the sentence reads naturally. */
-function Fill({ name, label, placeholder, value, onChange, type = 'text', autoComplete, invalid }: {
+export function Fill({ name, label, placeholder, value, onChange, type = 'text', autoComplete, invalid }: {
   name: string; label: string; placeholder: string; value: string; onChange: (v: string) => void;
   type?: string; autoComplete?: string; invalid?: boolean;
 }) {
@@ -22,7 +23,7 @@ function Fill({ name, label, placeholder, value, onChange, type = 'text', autoCo
   );
 }
 
-function Row({ n, title, children }: { n: string; title: string; children: ReactNode }) {
+export function Row({ n, title, children }: { n: string; title: string; children: ReactNode }) {
   return (
     <div className="brief-row">
       <p className="brief-n"><span>({n})</span> {title}</p>
@@ -31,7 +32,7 @@ function Row({ n, title, children }: { n: string; title: string; children: React
   );
 }
 
-function Chips({ legend, options, value, onToggle, multi }: {
+export function Chips({ legend, options, value, onToggle, multi }: {
   legend: string; options: string[]; value: string[]; onToggle: (v: string) => void; multi?: boolean;
 }) {
   return (
@@ -45,6 +46,40 @@ function Chips({ legend, options, value, onToggle, multi }: {
         ))}
       </div>
     </fieldset>
+  );
+}
+
+/** The screen that replaces a form once it's sent. */
+export function Done({ title, name, text, steps, sticker = 'Received' }: {
+  title: string; name: string; text: ReactNode; steps: string[]; sticker?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    const r = el.getBoundingClientRect();
+    const move = r.top < 80 || r.top > innerHeight * 0.6;
+    if (move) el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    // Words fly out of the title once it has settled on screen.
+    const t = setTimeout(() => burst(el.querySelector('.brief-done-title'), HELLO, { count: 18 }), move ? 650 : 150);
+    return () => clearTimeout(t);
+  }, []);
+  const first = name.trim().split(/\s+/)[0];
+  const words = `${title}, ${first}`.split(' ');
+  return (
+    <div className="brief brief-done" role="status" tabIndex={-1} ref={ref}>
+      <p className="done-sticker"><span>✦</span> {sticker}</p>
+      <p className="brief-done-title" aria-label={`${title}, ${first}.`}>
+        {words.map((w, i) => <span key={i} className="done-w" style={{ animationDelay: `${120 + i * 90}ms` }}>{w}{i < words.length - 1 ? '\u00a0' : ''}</span>)}
+        <span className="done-w accent" style={{ animationDelay: `${120 + words.length * 90}ms` }}>.</span>
+      </p>
+      <p className="done-text">{text}</p>
+      <ol className="done-steps">
+        {steps.map((s, i) => <li key={i} style={{ animationDelay: `${500 + i * 120}ms` }}><span>({String(i + 1).padStart(2, '0')})</span> {s}</li>)}
+      </ol>
+      <a className="link-strong" href="/">Back to the site ↗</a>
+    </div>
   );
 }
 
@@ -99,12 +134,8 @@ export default function BriefForm() {
   }
 
   if (status === 'sent') {
-    return (
-      <div className="brief brief-done" role="status">
-        <p className="brief-done-title">Thank you, {name.split(' ')[0]}<span className="accent">.</span></p>
-        <p>I'll reply by email within a day with first ideas and a price.</p>
-      </div>
-    );
+    return <Done title="Thank you" name={name} text="Your brief is with me. Here's what happens next:"
+      steps={['I read it today.', 'Within a day you get first ideas and a fixed price by email.', 'If it feels right, we start — no calls needed.']} />;
   }
 
   return (

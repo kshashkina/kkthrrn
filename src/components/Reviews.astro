@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { reviews: CollectionEntry<'reviews'>[]; label?: string }
+const { reviews, label } = Astro.props;
+const host = (u?: string) => (u ? new URL(u).host.replace(/^www\./, '') : '');
+---
+{reviews.length > 0 && (
+  <section class="section reviews" aria-label="Client reviews">
+    {label && <div class="sec-head"><h2 class="h-sec">{label}</h2></div>}
+    <ul class={`review-list ${reviews.length === 1 ? 'is-single' : ''}`}>
+      {reviews.map(({ data: r }) => (
+        <li class="review" data-reveal>
+          <p class="review-stars" aria-label={`${r.rating} out of 5`}>{'★'.repeat(r.rating)}<span>{'★'.repeat(5 - r.rating)}</span></p>
+          <blockquote><p>“{r.quote}”</p></blockquote>
+          <p class="review-who">
+            <b>{r.name}</b>
+            <span>{[r.role, r.business].filter(Boolean).join(', ')}{r.city && ` · ${r.city}`}</span>
+            {r.url && <a href={r.url} rel="noopener">{host(r.url)} ↗</a>}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
