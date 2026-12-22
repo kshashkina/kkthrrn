@@ -18,7 +18,7 @@ stats:
   - { value: "4", label: "taps to book: service, barber, time, you" }
   - { value: "1.5 MB", label: for the whole 3D sequence }
   - { value: "390px", label: books from a phone }
-next: patternwisp
+next: loud-stems
 ---
 
 ## The task
