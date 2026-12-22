@@ -18,7 +18,7 @@ stats:
   - { value: "7", label: "vases, each with its own site colours" }
   - { value: "30", label: stems in one bouquet }
   - { value: "390px", label: drag flowers with a finger }
-next: counter
+next: overblown
 ---
 
 ## The task
