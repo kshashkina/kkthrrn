@@ -21,6 +21,9 @@ const work = defineCollection({
     url: z.string(),
     preview: z.string(),
     previewMobile: z.string(),
+    // Sites that work in steps: names of the screens. The preview then pages sideways through
+    // /previews/<slug>-1-d.webp, -2-d.webp… (and -m) instead of scrolling one long screenshot.
+    steps: z.array(z.string()).optional(),
     video: z.string().optional(),
     videoMobile: z.string().optional(),
     stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]),

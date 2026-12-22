@@ -11,8 +11,9 @@ stack: Blender · Vite · React · TypeScript
 concept: true
 demo: /demos/halfmoon/
 url: kkthrrn.space/demos/halfmoon
-preview: /previews/halfmoon-d.webp
-previewMobile: /previews/halfmoon-m.webp
+preview: /previews/halfmoon-1-d.webp
+previewMobile: /previews/halfmoon-1-m.webp
+steps: [Service, Time, You, Booked]
 stats:
   - { value: "3", label: "steps to book: what, when, you" }
   - { value: "144", label: "colours to look through, under six top coats" }

@@ -30,8 +30,8 @@ const filters = [
       <li class="work-card" data-cat={w.data.category} data-reveal>
         <a href={`/work/${w.id}/`} class="work-card-link" data-cursor="Case ↗" aria-label={`${w.data.title} — case study`}>
           <div class="work-card-media">
-            <Shot src={w.data.preview} alt={`${w.data.title} website, desktop`} url={w.data.url} eager={i < 2} video={w.data.video} vt={w.id} />
-            <Shot src={w.data.previewMobile} alt={`${w.data.title} website on a phone`} phone class="phone-float" video={w.data.videoMobile} />
+            <Shot src={w.data.preview} alt={`${w.data.title} website, desktop`} url={w.data.url} eager={i < 2} video={w.data.video} vt={w.id} steps={w.data.steps} />
+            <Shot src={w.data.previewMobile} alt={`${w.data.title} website on a phone`} phone class="phone-float" video={w.data.videoMobile} steps={w.data.steps} />
           </div>
           <div class="work-card-meta">
             <span class="n">{String(i + 1).padStart(2, '0')}</span>

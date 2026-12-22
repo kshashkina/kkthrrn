@@ -134,7 +134,7 @@ const marquee2 = ['KKTHRRN', 'DESIGN', 'CODE', 'LAUNCH'];
       <div class="work-preview" aria-hidden="true">
         {works.map((w, i) => (
           <div class={`wp ${i === 0 ? 'is-on' : ''}`} data-i={i}>
-            <Shot src={w.data.preview} alt="" url={w.data.url} eager={i === 0} video={w.data.video} vt={w.id} />
+            <Shot src={w.data.preview} alt="" url={w.data.url} eager={i === 0} video={w.data.video} vt={w.id} steps={w.data.steps} />
             <div class="wp-cap"><span>{w.data.title}</span><span class="accent-2">{w.data.fact}</span></div>
           </div>
         ))}

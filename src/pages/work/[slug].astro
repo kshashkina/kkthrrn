@@ -31,9 +31,9 @@ const reviews = (await getCollection('reviews')).filter((r) => r.data.work === w
   </header>
 
   <div class="case-shots">
-    <Shot src={d.preview} alt={`${d.title} — the full homepage on desktop`} url={d.url} eager video={d.video} vt={w.id} wheel />
-    <Shot src={d.previewMobile} alt={`${d.title} — the homepage on a phone`} phone eager video={d.videoMobile} wheel />
-    <p class="case-hint">{d.video ? 'Drag the screen to rewind the recording.' : 'Scroll inside the windows to see the whole site.'} Or <a href={d.demo ?? d.live}>open the {d.live ? 'live site' : 'demo'} ↗</a></p>
+    <Shot src={d.preview} alt={d.steps ? `${d.title} on desktop` : `${d.title} — the full homepage on desktop`} url={d.url} eager video={d.video} vt={w.id} wheel steps={d.steps} />
+    <Shot src={d.previewMobile} alt={d.steps ? `${d.title} on a phone` : `${d.title} — the homepage on a phone`} phone eager video={d.videoMobile} wheel steps={d.steps} />
+    <p class="case-hint">{d.steps ? 'Use the arrows to go through it step by step.' : d.video ? 'Drag the screen to rewind the recording.' : 'Scroll inside the windows to see the whole site.'} Or <a href={d.demo ?? d.live}>open the {d.live ? 'live site' : 'demo'} ↗</a></p>
   </div>
 
   {d.stats.length > 0 && (

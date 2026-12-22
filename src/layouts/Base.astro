@@ -67,6 +67,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       import { gsap } from 'gsap';
       import { ScrollTrigger } from 'gsap/ScrollTrigger';
       import { initShots } from '../scripts/shots';
+      import { initSlides } from '../scripts/slides';
       import { initFx } from '../scripts/fx';
       import { initLetters } from '../scripts/letters';
       import { initTimeTip } from '../scripts/timetip';
@@ -92,6 +93,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       window.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 
       initShots();
+      initSlides();
       initTimeTip();
 
       // Footer wordmark: fill the full width exactly

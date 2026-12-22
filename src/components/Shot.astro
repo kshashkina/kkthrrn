@@ -5,18 +5,41 @@
  * A scroll bar on the right shows there is more and can be dragged.
  * With `wheel` (case pages) the mouse wheel scrolls inside too, and hands over to the page at the top
  * and bottom, so it never traps the visitor. Elsewhere the wheel and touch always scroll the page.
+ * With `steps` it pages sideways through one screenshot per step (src/scripts/slides.ts): arrows and step names sit
+ * in the browser bar, and the phone next to it follows. They are real buttons on case pages only: elsewhere the
+ * preview sits inside a link or a hidden decoration, so there they are for the mouse.
  * prefers-reduced-motion: no auto-scroll, dragging still works.
  */
-interface Props { src: string; alt: string; url?: string; phone?: boolean; eager?: boolean; class?: string; video?: string; vt?: string; wheel?: boolean }
-const { src, alt, url = '', phone = false, eager = false, class: cls = '', video, vt, wheel = false } = Astro.props;
+interface Props { src: string; alt: string; url?: string; phone?: boolean; eager?: boolean; class?: string; video?: string; vt?: string; wheel?: boolean; steps?: string[] }
+const { src, alt, url = '', phone = false, eager = false, class: cls = '', video, vt, wheel = false, steps } = Astro.props;
 const hint = video ? 'Drag to rewind' : wheel ? 'Scroll or drag' : 'Drag to explore';
-const rail = !video;
+const rail = !video && !steps;
+const B = wheel ? 'button' : 'span';
+const btn = wheel ? { type: 'button' as const } : {};
 const poster = video ? video.replace('.mp4', '-poster.jpg') : undefined;
 const media = video
   ? `<video src="${video}" poster="${poster}" muted loop playsinline preload="none" aria-label="${alt}"></video>`
   : `<img src="${src}" alt="${alt}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" draggable="false" />`;
 ---
-{phone ? (
+{steps ? (
+  <div class={`shot ${phone ? 'shot-phone' : 'shot-browser'} ${cls}`} data-vt-shot={vt} data-slides>
+    {!phone && (
+      <div class="chrome chrome-steps">
+        <i></i><i></i><i></i><span class="chrome-url">{url}</span>
+        <div class="shot-steps" data-cursor="" role={wheel ? 'group' : undefined} aria-label={wheel ? 'Steps of the booking' : undefined} aria-hidden={wheel ? undefined : 'true'}>
+          <B {...btn} class="shot-arrow" data-go="-1" aria-label={wheel ? 'Previous step' : undefined}>←</B>
+          {steps.map((s, i) => <B {...btn} class={`shot-step ${i === 0 ? 'is-on' : ''}`} data-to={i}>{s}</B>)}
+          <B {...btn} class="shot-arrow" data-go="1" aria-label={wheel ? 'Next step' : undefined}>→</B>
+        </div>
+      </div>
+    )}
+    <div class="viewport slides">
+      <div class="shot-track">
+        {steps.map((s, i) => <img src={src.replace('-1-', `-${i + 1}-`)} alt={alt && `${alt}, step ${i + 1}: ${s}`} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable="false" />)}
+      </div>
+    </div>
+  </div>
+) : phone ? (
   <div class={`shot shot-phone ${cls}`}>
     <div class={video ? 'scrub' : 'scroller'} data-wheel={wheel ? '' : undefined} set:html={media} />
     {rail && <span class="rail" aria-hidden="true"><i /></span>}
