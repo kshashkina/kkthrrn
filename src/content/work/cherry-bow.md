@@ -1,6 +1,6 @@
 ---
 title: Cherry Bow
-order: 5
+order: 6
 kind: Bakery · Ordering
 category: business
 year: 2026
@@ -18,7 +18,7 @@ stats:
   - { value: "6", label: steps to order }
   - { value: "4 days", label: notice, built into the calendar }
   - { value: "390px", label: tested on phones }
-next: loud-stems
+next: overblown
 ---
 
 ## The task

@@ -19,7 +19,7 @@ stats:
   - { value: "22", label: Major Arcana cards }
   - { value: "3", label: card live reading }
   - { value: "9", label: readings on the menu }
-next: morning-grain
+next: loud-stems
 ---
 
 ## The task

@@ -1,6 +1,6 @@
 ---
 title: Morning Grain
-order: 3
+order: 4
 kind: Café · Ordering
 category: business
 year: 2026
