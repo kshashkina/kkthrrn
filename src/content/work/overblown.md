@@ -18,7 +18,7 @@ stats:
   - { value: "12", label: kinds of flowers to tuck between the balloons }
   - { value: "420", label: "pieces on one arch, each with its own physics" }
   - { value: "390px", label: builds an arch with a finger }
-next: counter
+next: halfmoon
 ---
 
 ## The task

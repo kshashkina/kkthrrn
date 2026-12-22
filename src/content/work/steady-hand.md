@@ -1,6 +1,6 @@
 ---
 title: Steady Hand
-order: 9
+order: 10
 home: false
 kind: Barbershop · Booking
 category: business
