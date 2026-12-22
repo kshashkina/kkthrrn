@@ -1,6 +1,6 @@
 ---
 title: Loud Stems
-order: 8
+order: 6
 kind: Florist · Bouquet builder
 category: business
 year: 2026
@@ -18,7 +18,7 @@ stats:
   - { value: "7", label: "vases, each with its own site colours" }
   - { value: "30", label: stems in one bouquet }
   - { value: "390px", label: drag flowers with a finger }
-next: patternwisp
+next: counter
 ---
 
 ## The task

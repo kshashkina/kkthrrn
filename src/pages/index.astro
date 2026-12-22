@@ -5,7 +5,8 @@ import Shot from '../components/Shot.astro';
 import BriefForm from '../components/BriefForm';
 import Reviews from '../components/Reviews.astro';
 
-const works = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+// `home: false` in a work's file keeps it on /work only
+const works = (await getCollection('work', (w) => w.data.home)).sort((a, b) => a.data.order - b.data.order);
 const reviews = (await getCollection('reviews')).sort((a, b) => a.data.order - b.data.order);
 // Section numbers shift by one once there are reviews to show.
 const briefN = reviews.length ? '(07)' : '(06)';

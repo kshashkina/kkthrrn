@@ -1,6 +1,7 @@
 ---
 title: Steady Hand
-order: 7
+order: 8
+home: false
 kind: Barbershop · Booking
 category: business
 year: 2026
@@ -18,7 +19,7 @@ stats:
   - { value: "4", label: "taps to book: service, barber, time, you" }
   - { value: "5", label: "tools modelled in 3D, razor included" }
   - { value: "390px", label: books from a phone }
-next: loud-stems
+next: patternwisp
 ---
 
 ## The task

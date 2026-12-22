@@ -18,7 +18,7 @@ stats:
   - { value: "6", label: steps to order }
   - { value: "4 days", label: notice, built into the calendar }
   - { value: "390px", label: tested on phones }
-next: counter
+next: loud-stems
 ---
 
 ## The task

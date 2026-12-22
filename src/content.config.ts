@@ -15,6 +15,7 @@ const work = defineCollection({
     role: z.string(),
     stack: z.string(),
     concept: z.boolean().default(false),
+    home: z.boolean().default(true),
     live: z.url().optional(),
     demo: z.string().optional(),
     url: z.string(),

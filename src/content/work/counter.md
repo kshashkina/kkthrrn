@@ -1,6 +1,7 @@
 ---
 title: Counter
-order: 6
+order: 7
+home: false
 kind: Web app · Dashboard
 category: app
 year: 2026
